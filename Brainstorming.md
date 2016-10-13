@@ -13,6 +13,7 @@
 - WEB-GUI mit Material AngularJS (https://material.angularjs.org/HEAD/layout/introduction)
 - Programmiersprache? (Scala oder Java)
 - REST-API?
+- Für Diagramme VioletUML?
 - Spiele (https://superdevresources.com/open-source-html5-games/)
 - Gesichtserkennung (http://tech.thecoolblogs.com/2012/10/creating-lbph-local-binary-pattern.html)
 
