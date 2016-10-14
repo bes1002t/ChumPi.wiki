@@ -11,7 +11,7 @@
 ###Software:
 
 - WEB-GUI mit Material AngularJS (https://material.angularjs.org/HEAD/layout/introduction)
-- Programmiersprache? (Scala oder Java)
+- Backend Programmiersprache? (Scala oder Java)
 - REST-API?
 - Für UML-Diagramme VioletUML?
 - Spiele (https://superdevresources.com/open-source-html5-games/)
