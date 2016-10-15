@@ -16,5 +16,5 @@ The target hardware platform will be a Raspberry Pi 3 Model B with touch display
 * Mini games (ideally playable in less than a minute)
 
 ---
-* [[GUI Mockups|Mockups]]
+* [[GUI Mockups]]
 * [[Old brainstorming page|Brainstorming]]
