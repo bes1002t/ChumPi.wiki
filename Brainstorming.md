@@ -13,7 +13,7 @@
 
 - Web-GUI mit Material AngularJS (https://material.angularjs.org/HEAD/layout/introduction)
 - Backend Programmiersprache? (Scala oder Java)
-- REST-API? (z.B. für Desktop-Client -> Kaffee vom Arbeitsplatz anfordern und direkt abholen ohne warten)
+- REST-API? (z.B. für Desktop-Client -> Kaffee vom Arbeitsplatz anfordern und direkt abholen ohne warten und Zubereitungsempfehlungen geben)
 - Für UML-Diagramme VioletUML?
 - Spiele (https://superdevresources.com/open-source-html5-games/)
 - Gesichtserkennung (http://tech.thecoolblogs.com/2012/10/creating-lbph-local-binary-pattern.html)
