@@ -29,6 +29,13 @@ Caution: The linked tutorial is outdated, so this explanation contains several m
 2. In this file search for the line 'Option “fbdev” “/dev/fb0”' and change it to ' Option “fbdev” “/dev/fb1”' (fb0 outputs to hdmi port and fb1 to a display that is connected over GPIOs)
 3. Per default the SPI (serial peripheral interface) is disabled but the touchscreen is using this interface. Type "sudo raspi-config", go to "Advanced Options" and enable "A6 SPI".
 4. Since the Linux kernel 4.4 the display drivers are part of the kernel, so there is no custom firmware needed anymore. Skip this task in the linked tutorial above.
+
+
+5. Copy overlays to /boot/overlays
+6. edit /boot/config.txt and add the overlay
+
+
+
 5. Now we have to configure the kernel modules which should be loaded at the boot process. Add the following text to "/etc/modules" 
 
         fbtft_device name=waveshare35a gpios=dc:22,reset:27 speed=48000000
