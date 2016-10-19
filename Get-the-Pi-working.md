@@ -1,7 +1,7 @@
 **UNDER CONSTRUCTION**
 
 # Raspberry Pi
-First of all you have to install a distribution of your choice. In our case we chose Raspbian Jessy with the new PIXEL desktop.
+First of all you have to install a distribution of your choice. In our case we chose Raspbian Jessy with the new PIXEL desktop. Take Care, these explanations are based on Linux Kernel 4.4 or higher.
 
 1. Download an image from https://www.raspberrypi.org/downloads/raspbian/
 2. Put your SD card in your pc and format it with the FAT32 filesystem
@@ -13,6 +13,10 @@ NOTE: you have to declare the path to the sd card and not an partition, e.g. sdb
 7. Now the PIXEL environment should start and you can use it like a normal Linux
 8. Open the terminal, type "sudo apt-get update" and afterwards "sudo apt-get dist-upgrade"
 9. Reboot and the Pi is ready for usage 
+
+## Change default autologin user
+To change the default user for auto GUI login, I modified the raspi-config script using this stackexchange answer:
+http://raspberrypi.stackexchange.com/questions/12538/boot-into-the-gui-after-changing-default-user
 
 # Camera
 1. Connect the camera to the camera hardware interface on the pi
@@ -29,9 +33,7 @@ Caution: The linked tutorial is outdated, so this explanation contains several m
 2. In this file search for the line 'Option “fbdev” “/dev/fb0”' and change it to ' Option “fbdev” “/dev/fb1”' (fb0 outputs to hdmi port and fb1 to a display that is connected over GPIOs)
 3. Per default the SPI (serial peripheral interface) is disabled but the touchscreen is using this interface. Type "sudo raspi-config", go to "Advanced Options" and enable "A6 SPI".
 4. Since Linux kernel 4.4 the display drivers are built in, so there is no custom firmware needed anymore. Skip this task in the linked tutorial above.
-
-
-5. Copy overlays to /boot/overlays
+5. For 3.5" and 4" Display you have to copy waveshare35a-overlay.dtb from https://github.com/swkim01/waveshare-dtoverlays to /boot/overlays using this command: "sudo cp ./waveshare35a-overlay.dtb /boot/overlays/waveshare35a-overlay.dtbo".
 6. edit /boot/config.txt and add the overlay
 
 
