@@ -28,21 +28,21 @@ To change the default user for auto GUI login, I modified the raspi-config scrip
 1. sudo vi /usr/bin/raspi-config 
 
 2. Inside the do_change_pass() method search for the following lines and replace 'pi' with your username:
-- whiptail --msgbox "You will now be asked to enter a new password for the pi user" 20 60 1
-- passwd pi &&
+* whiptail --msgbox "You will now be asked to enter a new password for the pi user" 20 60 1
+* passwd pi &&
 
 3. Inside the do_boot_behaviour() method search for the following lines and replace 'pi' with your username:
-- "B2 Console Autologin" "Text console, automatically logged in as 'pi' user" \
-- "B4 Desktop Autologin" "Desktop GUI, automatically logged in as 'pi' user" \
-- sed /etc/inittab -i -e "s/1:2345:respawn:\/bin\/login -f pi tty1 <\/dev\/tty1 >\/dev\/tty1 2>&1/1:2345:respawn:\/sbin\/getty --noclear 38400 tty1/"
-- sed /etc/inittab -i -e "s/1:2345:respawn:\/sbin\/getty --noclear 38400 tty1/1:2345:respawn:\/bin\/login -f pi tty1 <\/dev\/tty1 >\/dev\/tty1 2>&1/"
-- if id -u pi > /dev/null 2>&1; then
-- sed /etc/lightdm/lightdm.conf -i -e "s/^#autologin-user=.*/autologin-user=pi/"
-- whiptail --msgbox "The pi user has been removed, can't set up boot to desktop" 20 60 2
-- "2 Change User Password" "Change password for the default user (pi)" \
+* "B2 Console Autologin" "Text console, automatically logged in as 'pi' user" \
+* "B4 Desktop Autologin" "Desktop GUI, automatically logged in as 'pi' user" \
+* sed /etc/inittab -i -e "s/1:2345:respawn:\/bin\/login -f pi tty1 <\/dev\/tty1 >\/dev\/tty1 2>&1/1:2345:respawn:\/sbin\/getty --noclear 38400 tty1/"
+* sed /etc/inittab -i -e "s/1:2345:respawn:\/sbin\/getty --noclear 38400 tty1/1:2345:respawn:\/bin\/login -f pi tty1 <\/dev\/tty1 >\/dev\/tty1 2>&1/"
+* if id -u pi > /dev/null 2>&1; then
+* sed /etc/lightdm/lightdm.conf -i -e "s/^#autologin-user=.*/autologin-user=pi/"
+* whiptail --msgbox "The pi user has been removed, can't set up boot to desktop" 20 60 2
+* "2 Change User Password" "Change password for the default user (pi)" \
 
 4. edit the lightdm.conf "sudo vi /etc/lightdm/lightdm.conf" to change the autologin user. Replace "pi" in the following line with your user:
-- autologin-user=pi
+* autologin-user=pi
 
 5. reconfigure the raspi config to use your new user. So type "sudo raspi-config" go to "Boot Options > Desktop / Cli" and select "Desktop Autologin", select finish and reboot your raspberry pi.
 
@@ -74,9 +74,9 @@ Caution: The linked tutorial is outdated, so this explanation contains several m
 5. For 3.5" and 4" Display you have to copy waveshare35a-overlay.dtb from https://github.com/swkim01/waveshare-dtoverlays to /boot/overlays using this command: "sudo cp ./waveshare35a-overlay.dtb /boot/overlays/waveshare35a-overlay.dtbo".
 
 6. edit /boot/config.txt and change the following entries:
-- "hdmi_group" from 1 to 2
-- "hdmi_mode" from 1 to 2
-- add "dtoverlay=waveshare35a,speed=14000000" at the bottom of the file
+* "hdmi_group" from 1 to 2
+* "hdmi_mode" from 1 to 2
+* add "dtoverlay=waveshare35a,speed=14000000" at the bottom of the file
 
 7. Now we have to configure the kernel modules which should be loaded at the boot process. Add the following text to "/etc/modules" 
 
@@ -89,3 +89,15 @@ Caution: The linked tutorial is outdated, so this explanation contains several m
 8. To configure several boot options which are required to get this display working, add the following to "/boot/cmdline.txt"
 
         dwc_otg.lpm_enable=0 console=ttyAMA0,115200 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 elevator=deadline rootwait fbtft_device.custom fbtft_device.name=waveshare35a fbtft_device.gpios=dc:22,reset:27 fbtft_device.bgr=1 fbtft_device.speed=48000000 fbcon=map:10 fbcon=font:ProFont6x11 logo.nologo dma.dmachans=0x7f35 console=tty1 consoleblank=0 fbtft_device.fps=50 fbtft_device.rotate=0
+### Calibrate the touch screen
+After a fresh display setup it could be the case that axes are inverted and more. Thats why it is necessary to calibrate the touch screen. There are several tools like xinput-calibration but for any reason with these tools the calibration is not working correctly. That's why I created this calibration file with trial n error.
+1. Create /etc/X11/xorg.conf.d/99-calibration.conf
+2. Copy this calibration information in that file:
+        Section "InputClass"
+                Identifier      "calibration"
+                MatchProduct    "ADS7846 Touchscreen"
+                Option          "Calibration"           "3919, 208, 236, 3913"
+                Option          "SwapAxes"              "1"
+                Option          "InvertY"               "true"
+                Option          "InvertX"               "true"
+        EndSection
