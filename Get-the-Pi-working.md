@@ -54,7 +54,7 @@ Caution: The linked tutorial is outdated, so this explanation contains several m
 
 
 
-5. Now we have to configure the kernel modules which should be loaded at the boot process. Add the following text to "/etc/modules" 
+7. Now we have to configure the kernel modules which should be loaded at the boot process. Add the following text to "/etc/modules" 
 
         fbtft_device name=waveshare35a gpios=dc:22,reset:27 speed=48000000
 
@@ -62,6 +62,6 @@ Caution: The linked tutorial is outdated, so this explanation contains several m
 
         ads7846_device model=7846 cs=1 gpio_pendown=17 speed=1000000 keep_vref_on=1 swap_xy=0 pressure_max=255 x_plate_ohms=60 x_min=200 x_max=3900 y_min=200 y_max=3900
 
-6. To configure several boot options which are required to get this display working, add the following to "/boot/cmdline.txt"
+8. To configure several boot options which are required to get this display working, add the following to "/boot/cmdline.txt"
 
         dwc_otg.lpm_enable=0 console=ttyAMA0,115200 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 elevator=deadline rootwait fbtft_device.custom fbtft_device.name=waveshare35a fbtft_device.gpios=dc:22,reset:27 fbtft_device.bgr=1 fbtft_device.speed=48000000 fbcon=map:10 fbcon=font:ProFont6x11 logo.nologo dma.dmachans=0x7f35 console=tty1 consoleblank=0 fbtft_device.fps=50 fbtft_device.rotate=0
