@@ -4,22 +4,33 @@
 First of all you have to install a distribution of your choice. In our case we chose Raspbian Jessy with the new PIXEL desktop. Take Care, these explanations are based on Linux Kernel 4.4 or higher.
 
 1. Download an image from https://www.raspberrypi.org/downloads/raspbian/
+
 2. Put your SD card in your pc and format it with the FAT32 filesystem
+
 3. Install the image on your SD card (with Linux you can use dd: "sudo dd bs=4M if=path/to/image/file.img of=/path/to/device")
 NOTE: you have to declare the path to the sd card and not an partition, e.g. sdb and not sdb1!
+
 4. put the sd card in the raspberry pi
+
 5. Connect a monitor and keyboard to your raspberry pi
+
 6. Plug in a micro usb cable to your pi to power up
+
 7. Now the PIXEL environment should start and you can use it like a normal Linux
+
 8. Open the terminal, type "sudo apt-get update" and afterwards "sudo apt-get dist-upgrade"
+
 9. Reboot and the Pi is ready for usage 
 
 ### Change default autologin user
 To change the default user for auto GUI login, I modified the raspi-config script (http://raspberrypi.stackexchange.com/questions/12538/boot-into-the-gui-after-changing-default-user).
+
 1. sudo vi /usr/bin/raspi-config 
+
 2. Inside the do_change_pass() method search for the following lines and replace 'pi' with your username:
 - whiptail --msgbox "You will now be asked to enter a new password for the pi user" 20 60 1
 - passwd pi &&
+
 3. Inside the do_boot_behaviour() method search for the following lines and replace 'pi' with your username:
 - "B2 Console Autologin" "Text console, automatically logged in as 'pi' user" \
 - "B4 Desktop Autologin" "Desktop GUI, automatically logged in as 'pi' user" \
@@ -29,16 +40,23 @@ To change the default user for auto GUI login, I modified the raspi-config scrip
 - sed /etc/lightdm/lightdm.conf -i -e "s/^#autologin-user=.*/autologin-user=pi/"
 - whiptail --msgbox "The pi user has been removed, can't set up boot to desktop" 20 60 2
 - "2 Change User Password" "Change password for the default user (pi)" \
+
 4. edit the lightdm.conf "sudo vi /etc/lightdm/lightdm.conf" to change the autologin user. Replace "pi" in the following line with your user:
 - autologin-user=pi
+
 5. reconfigure the raspi config to use your new user. So type "sudo raspi-config" go to "Boot Options > Desktop / Cli" and select "Desktop Autologin", select finish and reboot your raspberry pi.
+
 6. Now your raspberry pi should start with your new user automatically.
 
 # Camera
 1. Connect the camera to the camera hardware interface on the pi
+
 2. open the terminal, type "sudo raspi-config" and enable the camera support
+
 3. go to the menu (top left) > preferences > Raspberry Pi configuration > Interfaces Tab > change camera related checkbox to enabled
+
 4. Reboot your pi to activate your changes
+
 5. Now the camera can be accessed with several language APIs like python and java
 
 # Display
@@ -46,13 +64,19 @@ This explanation is based on the following tutorial: www.circuitbasics.com/setup
 Caution: The linked tutorial is outdated, so this explanation contains several modifications.
 
 1. open fbturbo video driver config to set the output device ("sudo vi /usr/share/X11/xorg.conf.d/99-fbturbo.conf")
+
 2. In this file search for the line 'Option “fbdev” “/dev/fb0”' and change it to ' Option “fbdev” “/dev/fb1”' (fb0 outputs to hdmi port and fb1 to a display that is connected over GPIOs)
+
 3. Per default the SPI (serial peripheral interface) is disabled but the touchscreen is using this interface. Type "sudo raspi-config", go to "Advanced Options" and enable "A6 SPI".
+
 4. Since Linux kernel 4.4 the display drivers are built in, so there is no custom firmware needed anymore. Skip this task in the linked tutorial above.
+
 5. For 3.5" and 4" Display you have to copy waveshare35a-overlay.dtb from https://github.com/swkim01/waveshare-dtoverlays to /boot/overlays using this command: "sudo cp ./waveshare35a-overlay.dtb /boot/overlays/waveshare35a-overlay.dtbo".
-6. edit /boot/config.txt and add the overlay
 
-
+6. edit /boot/config.txt and change the following entries:
+- "hdmi_group" from 1 to 2
+- "hdmi_mode" from 1 to 2
+- add "dtoverlay=waveshare35a,speed=14000000" at the bottom of the file
 
 7. Now we have to configure the kernel modules which should be loaded at the boot process. Add the following text to "/etc/modules" 
 
