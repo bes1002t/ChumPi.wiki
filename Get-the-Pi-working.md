@@ -3,24 +3,24 @@
 # Raspberry Pi
 First of all you have to install a distribution of your choice. In our case we chose Raspbian Jessy with the new PIXEL desktop. Take Care, these explanations are based on Linux Kernel 4.4 or higher.
 
-1. Download an image from https://www.raspberrypi.org/downloads/raspbian/
+- Download an image from https://www.raspberrypi.org/downloads/raspbian/
 
-2. Put your SD card in your pc and format it with the FAT32 filesystem
+- Put your SD card in your pc and format it with the FAT32 filesystem
 
-3. Install the image on your SD card (with Linux you can use dd: "sudo dd bs=4M if=path/to/image/file.img of=/path/to/device")
+- Install the image on your SD card (with Linux you can use dd: "sudo dd bs=4M if=path/to/image/file.img of=/path/to/device")
 NOTE: you have to declare the path to the sd card and not an partition, e.g. sdb and not sdb1!
 
-4. put the sd card in the raspberry pi
+- put the sd card in the raspberry pi
 
-5. Connect a monitor and keyboard to your raspberry pi
+- Connect a monitor and keyboard to your raspberry pi
 
-6. Plug in a micro usb cable to your pi to power up
+- Plug in a micro usb cable to your pi to power up
 
-7. Now the PIXEL environment should start and you can use it like a normal Linux
+- Now the PIXEL environment should start and you can use it like a normal Linux
 
-8. Open the terminal, type "sudo apt-get update" and afterwards "sudo apt-get dist-upgrade"
+- Open the terminal, type "sudo apt-get update" and afterwards "sudo apt-get dist-upgrade"
 
-9. Reboot and the Pi is ready for usage 
+- Reboot and the Pi is ready for usage 
 
 ### Change default autologin user
 To change the default user for auto GUI login, I modified the raspi-config script (http://raspberrypi.stackexchange.com/questions/12538/boot-into-the-gui-after-changing-default-user).
