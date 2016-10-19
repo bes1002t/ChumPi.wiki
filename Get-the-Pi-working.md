@@ -15,8 +15,24 @@ NOTE: you have to declare the path to the sd card and not an partition, e.g. sdb
 9. Reboot and the Pi is ready for usage 
 
 ### Change default autologin user
-To change the default user for auto GUI login, I modified the raspi-config script using this stackexchange answer:
-http://raspberrypi.stackexchange.com/questions/12538/boot-into-the-gui-after-changing-default-user
+To change the default user for auto GUI login, I modified the raspi-config script (http://raspberrypi.stackexchange.com/questions/12538/boot-into-the-gui-after-changing-default-user).
+1. sudo vi /usr/bin/raspi-config 
+2. Inside the do_change_pass() method search for the following lines and replace 'pi' with your username:
+- whiptail --msgbox "You will now be asked to enter a new password for the pi user" 20 60 1
+- passwd pi &&
+3. Inside the do_boot_behaviour() method search for the following lines and replace 'pi' with your username:
+- "B2 Console Autologin" "Text console, automatically logged in as 'pi' user" \
+- "B4 Desktop Autologin" "Desktop GUI, automatically logged in as 'pi' user" \
+- sed /etc/inittab -i -e "s/1:2345:respawn:\/bin\/login -f pi tty1 <\/dev\/tty1 >\/dev\/tty1 2>&1/1:2345:respawn:\/sbin\/getty --noclear 38400 tty1/"
+- sed /etc/inittab -i -e "s/1:2345:respawn:\/sbin\/getty --noclear 38400 tty1/1:2345:respawn:\/bin\/login -f pi tty1 <\/dev\/tty1 >\/dev\/tty1 2>&1/"
+- if id -u pi > /dev/null 2>&1; then
+- sed /etc/lightdm/lightdm.conf -i -e "s/^#autologin-user=.*/autologin-user=pi/"
+- whiptail --msgbox "The pi user has been removed, can't set up boot to desktop" 20 60 2
+- "2 Change User Password" "Change password for the default user (pi)" \
+4. edit the lightdm.conf "sudo vi /etc/lightdm/lightdm.conf" to change the autologin user. Replace "pi" in the following line with your user:
+- autologin-user=pi
+5. reconfigure the raspi config to use your new user. So type "sudo raspi-config" go to "Boot Options > Desktop / Cli" and select "Desktop Autologin", select finish and reboot your raspberry pi.
+6. Now your raspberry pi should start with your new user automatically.
 
 # Camera
 1. Connect the camera to the camera hardware interface on the pi
@@ -29,7 +45,7 @@ http://raspberrypi.stackexchange.com/questions/12538/boot-into-the-gui-after-cha
 This explanation is based on the following tutorial: www.circuitbasics.com/setup-lcd-touchscreen-raspberry-pi
 Caution: The linked tutorial is outdated, so this explanation contains several modifications.
 
-1. open fbturbo video driver config to set the output device ("sudo nano /usr/share/X11/xorg.conf.d/99-fbturbo.conf")
+1. open fbturbo video driver config to set the output device ("sudo vi /usr/share/X11/xorg.conf.d/99-fbturbo.conf")
 2. In this file search for the line 'Option “fbdev” “/dev/fb0”' and change it to ' Option “fbdev” “/dev/fb1”' (fb0 outputs to hdmi port and fb1 to a display that is connected over GPIOs)
 3. Per default the SPI (serial peripheral interface) is disabled but the touchscreen is using this interface. Type "sudo raspi-config", go to "Advanced Options" and enable "A6 SPI".
 4. Since Linux kernel 4.4 the display drivers are built in, so there is no custom firmware needed anymore. Skip this task in the linked tutorial above.
