@@ -96,18 +96,12 @@ After a fresh display setup it could be the case that axes are inverted and more
 
 1. Create /etc/X11/xorg.conf.d/99-calibration.conf
 2. Copy this calibration information in that file:
+
         Section "InputClass"
-
                 Identifier      "calibration"
-
                 MatchProduct    "ADS7846 Touchscreen"
-
                 Option          "Calibration"           "3919, 208, 236, 3913"
-
                 Option          "SwapAxes"              "1"
-
                 Option          "InvertY"               "true"
-
                 Option          "InvertX"               "true"
-
         EndSection
