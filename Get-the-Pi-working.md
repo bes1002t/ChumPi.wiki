@@ -89,8 +89,11 @@ Caution: The linked tutorial is outdated, so this explanation contains several m
 8. To configure several boot options which are required to get this display working, add the following to "/boot/cmdline.txt"
 
         dwc_otg.lpm_enable=0 console=ttyAMA0,115200 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 elevator=deadline rootwait fbtft_device.custom fbtft_device.name=waveshare35a fbtft_device.gpios=dc:22,reset:27 fbtft_device.bgr=1 fbtft_device.speed=48000000 fbcon=map:10 fbcon=font:ProFont6x11 logo.nologo dma.dmachans=0x7f35 console=tty1 consoleblank=0 fbtft_device.fps=50 fbtft_device.rotate=0
-## Calibrate the touch screen
+
+### Calibrate the touch screen
+
 After a fresh display setup it could be the case that axes are inverted and more. Thats why it is necessary to calibrate the touch screen. There are several tools like xinput-calibration but for any reason with these tools the calibration is not working correctly. That's why I created this calibration file with trial n error.
+
 1. Create /etc/X11/xorg.conf.d/99-calibration.conf
 2. Copy this calibration information in that file:
         Section "InputClass"
