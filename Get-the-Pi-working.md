@@ -14,7 +14,7 @@ NOTE: you have to declare the path to the sd card and not an partition, e.g. sdb
 8. Open the terminal, type "sudo apt-get update" and afterwards "sudo apt-get dist-upgrade"
 9. Reboot and the Pi is ready for usage 
 
-## Change default autologin user
+### Change default autologin user
 To change the default user for auto GUI login, I modified the raspi-config script using this stackexchange answer:
 http://raspberrypi.stackexchange.com/questions/12538/boot-into-the-gui-after-changing-default-user
 
