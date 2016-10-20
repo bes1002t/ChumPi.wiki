@@ -1,5 +1,3 @@
-**UNDER CONSTRUCTION**
-
 # Raspberry Pi
 First of all you have to install a distribution of your choice. In our case we chose Raspbian Jessy with the new PIXEL desktop. Take Care, these explanations are based on Linux Kernel 4.4 or higher.
 
