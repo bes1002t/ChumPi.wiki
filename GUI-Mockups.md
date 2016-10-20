@@ -1,13 +1,22 @@
 # Home Screen
 
-[[images/home.png]]
+[[images/splash_screen.png]]
 
 # Apps Menu
 
-[[images/apps.png]]
+[[images/apps2.png]]
 
-# Third-Party HTML5 Application
+# Every App in Detail
 
 Third-party code (e.g. HTML5 games) could be contained in a frame to isolate it from our frontend logic.
 
-[[images/game.png]]
+[[images/games.png]]
+[[images/comics.png]]
+[[images/gallery.png]]
+[[images/news.png]]
+[[images/settings.png]]
+[[images/polls.png]]
+[[images/facebook.png]]
+[[images/bug_reports.png]]
+[[images/statistics.png]]
+
