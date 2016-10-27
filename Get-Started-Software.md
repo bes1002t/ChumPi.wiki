@@ -11,6 +11,9 @@ I found a really powerful open source mockup tool named Pencil. Per default it p
 
 There is an issue in Fedora 24 where NPM3, which is required for AngularJS2, could not be installed (https://bugzilla.redhat.com/show_bug.cgi?id=1370524). To solve this problem you can install NPM via DNF and type the following command: sudo npm i npm -g
 
-To learn the basics of angularJS2 and Typescript I really recommend the following youtube tutorial which provides everything you need to know: https://www.youtube.com/watch?v=_-CD_5YhJTA
+To learn the basics of angularJS2 and Typescript I really recommend the following tutorial which provides everything you need to know: https://angularjs.de/artikel/angular2-tutorial-deutsch
+
+
+# Scala or Java
 
 For our backend we probably use scala, so it would be good to know even the basics of this language. The following tutorial will guide all people who know java through the scala basics: http://www.scala-lang.org/docu/files/ScalaTutorial.pdf
