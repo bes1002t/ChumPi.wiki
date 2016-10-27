@@ -46,6 +46,9 @@ To change the default user for auto GUI login, I modified the raspi-config scrip
 
 6. Now your raspberry pi should start with your new user automatically.
 
+# GPIOs
+On this site you can find the GPIO allocation: http://indibit.de/raspberry-pi-die-gpio-schnittstelle-grundlagenbelegung/
+
 # Camera
 1. Connect the camera to the camera hardware interface on the pi
 
