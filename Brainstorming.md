@@ -22,10 +22,13 @@
 
 - Hauptseite: Uhr, Termine, MOTD
 - Comics (Dilbert, xkcd)
-- News
+- News/MOTD
+- Statistiken
+   - Eventum Stats
+   - Build Status
+   - Test Cases / Test Plan stats
 - Fotos
 - Spiele
-- API zum anschauen der allgemeinen Statistiken im Raritan Netzwerk
 - Statistiken zum Kaffeeverbrauch (für die einzelnen Personen, aber auch allgemein für alle)
 - Gesichtserkennung mit Profilen (individuelle Konfiguration)
 - Zubereitungsempfehlungen von Kollegen?
