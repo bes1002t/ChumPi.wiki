@@ -95,7 +95,7 @@ Caution: The linked tutorial is outdated, so this explanation contains several m
 
 ### Calibrate the touch screen
 
-After a fresh display setup it could be the case that axes are inverted and more. Thats why it is necessary to calibrate the touch screen. There are several tools like xinput-calibration but for any reason with these tools the calibration is not working correctly. That's why I created this calibration file with trial n error.
+After a fresh display setup it could be the case that axes are inverted and more. Thats why it is necessary to calibrate the touch screen. There are several tools like xinput-calibration but for any reason with these tools the calibration is not working correctly for me. That's why I created this calibration file with trial n error.
 
 1. Create /etc/X11/xorg.conf.d/99-calibration.conf
 2. Copy this calibration information in that file:
