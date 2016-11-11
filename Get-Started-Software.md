@@ -8,6 +8,7 @@ I found a really powerful open source mockup tool named Pencil. Per default it p
 4. If you have already cloned our repository, there should be a .epz file in that directory. Open that file with pencil and have fun.
 
 # Angular 2
+### **We decided to not use Angular 2 because the material 2 framework is still in alpha. We recommend to use Angular 1 until the material 2 framework is stable**
 
 There is an issue in Fedora 24 where NPM3, which is required for AngularJS2, could not be installed (https://bugzilla.redhat.com/show_bug.cgi?id=1370524). To solve this problem you can install NPM via DNF and type the following command: sudo npm i npm -g
 
