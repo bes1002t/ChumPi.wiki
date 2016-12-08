@@ -111,4 +111,5 @@ After a fresh display setup it could be the case that axes are inverted and more
 
 ### Disable the screensaver
 Add the following lines to the [SeatDefaults] section in /etc/lightdm/lightdm.conf:
-        xserver-command=X -s 0 dpms
+
+    xserver-command=X -s 0 dpms
