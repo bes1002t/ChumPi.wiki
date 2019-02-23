@@ -18,7 +18,7 @@ NOTE: you have to declare the path to the sd card and not an partition, e.g. sdb
 
 8. Open the terminal, type "sudo apt-get update" and afterwards "sudo apt-get dist-upgrade"
 
-8. Reboot and the Pi is ready for usage 
+9. Reboot and the Pi is ready for usage 
 
 ### Change default autologin user
 To change the default user for auto GUI login, I modified the raspi-config script (http://raspberrypi.stackexchange.com/questions/12538/boot-into-the-gui-after-changing-default-user).
@@ -92,6 +92,11 @@ Caution: The linked tutorial is outdated, so this explanation contains several m
 8. To configure several boot options which are required to get this display working, add the following to "/boot/cmdline.txt"
 
         dwc_otg.lpm_enable=0 console=ttyAMA0,115200 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 elevator=deadline rootwait fbtft_device.custom fbtft_device.name=waveshare35a fbtft_device.gpios=dc:22,reset:27 fbtft_device.bgr=1 fbtft_device.speed=48000000 fbcon=map:10 fbcon=font:ProFont6x11 logo.nologo dma.dmachans=0x7f35 console=tty1 consoleblank=0 fbtft_device.fps=50 fbtft_device.rotate=0
+
+9. Edit the lightdm.conf and add '-nocursor' to xserver-command
+
+10. If you wanna use Browser with touchscreen, chromium is recommended with the following start parameters: T.B.D
+
 
 ### Calibrate the touch screen
 
